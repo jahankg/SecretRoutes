@@ -1,0 +1,8 @@
+{
+  "name": "SecretRoutes",
+  "version": "0.1.0",
+  "creator": "Sleepy",
+  "description": "Tools that help you learn dungeons.",
+  "entry": "index.js",
+  "requires": []
+}

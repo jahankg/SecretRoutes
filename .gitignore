@@ -1,0 +1,12 @@
+# Saved locally by ChatTriggers / the module
+config.toml
+
+# Editors and OS files
+.vscode/
+.idea/
+*.iml
+.DS_Store
+Thumbs.db
+
+# Tooling
+node_modules/
