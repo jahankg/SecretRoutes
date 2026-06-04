@@ -4,5 +4,5 @@
   "creator": "Sleepy",
   "description": "Tools that help you learn dungeons.",
   "entry": "index.js",
-  "requires": []
+  "requires": ["BetterMap", "Vigilance"]
 }
