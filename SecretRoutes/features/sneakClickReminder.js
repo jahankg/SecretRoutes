@@ -1,6 +1,6 @@
 import config from "../config";
 import { inDungeon } from "../Utils/bettermap";
-import { PREFIX } from "../Utils/prefix";
+import { notify } from "../Utils/notify";
 
 // Secret chests only open a GUI if you click them without sneaking
 let lastContainer = null;
@@ -13,5 +13,5 @@ register("tick", () => {
   if (name !== "Chest" && name !== "Large Chest") return;
   if (!config.sneakClickReminder || !inDungeon()) return;
 
-  ChatLib.chat(PREFIX + "Remember to &bsneak&r click chests!");
+  notify("Remember to &bsneak&r click chests!", config.sneakClickNotification === 0);
 });

@@ -1,4 +1,4 @@
-import { @Vigilant, @SwitchProperty } from "Vigilance";
+import { @Vigilant, @SwitchProperty, @SelectorProperty } from "Vigilance";
 
 @Vigilant("SecretRoutes", "Secret Routes")
 class Config {
@@ -10,8 +10,19 @@ class Config {
   })
   sneakClickReminder = true;
 
+  @SelectorProperty({
+    name: "Sneak Click Chests Notification",
+    description: "How the reminder is shown. Essential pop-ups fall back to chat if Essential is not installed",
+    category: "Dungeons",
+    subcategory: "Sneak Click Chests",
+    options: ["Essential", "Chat"]
+  })
+  sneakClickNotification = 0;
+
   constructor() {
     this.initialize(this);
+
+    this.addDependency("Sneak Click Chests Notification", "Reminder To Sneak Click Chests");
   }
 }
 
