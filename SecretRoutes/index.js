@@ -3,3 +3,4 @@
 
 import "./features/commands";
 import "./features/sneakClickReminder";
+import "./features/sackCommands";

@@ -2,7 +2,8 @@ import config from "../config";
 import { PREFIX } from "../Utils/prefix";
 
 const HELP = [
-  "&e/secretroutes &7- open the settings"
+  "&e/secretroutes &7- open the settings",
+  "&e/spiritleap&7, &e/enderpearl&7, &e/superboom &7- take items from your sacks"
 ];
 
 register("command", (...args) => {
