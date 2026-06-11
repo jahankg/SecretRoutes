@@ -1,5 +1,5 @@
 import config from "../config";
-import { getCurrentRoom, getSecrets } from "../Utils/bettermap";
+import { getCurrentRoom, getSecrets, isRoomDone } from "../Utils/bettermap";
 import { drawBox } from "../Utils/render";
 
 // How each secret type is drawn: box size, offset from the block corner and color
@@ -16,7 +16,7 @@ const STYLES = {
  */
 function getRemainingSecrets() {
   let room = getCurrentRoom();
-  if (!room) return [];
+  if (!room || isRoomDone(room)) return [];
   return getSecrets(room).filter((secret) => !secret.collected && STYLES[secret.type]);
 }
 

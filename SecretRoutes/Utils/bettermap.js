@@ -36,3 +36,8 @@ export function getSecrets(room) {
   });
   return secrets;
 }
+
+/**
+ * Whether every secret in the room has been found, going by the action bar count
+ */
+export const isRoomDone = (room) => room.maxSecrets > 0 && room.currentSecrets >= room.maxSecrets;
