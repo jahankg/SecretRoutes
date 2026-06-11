@@ -2,5 +2,6 @@
 /// <reference lib="es2015" />
 
 import "./features/commands";
+import "./features/secretWaypoints";
 import "./features/sneakClickReminder";
 import "./features/sackCommands";

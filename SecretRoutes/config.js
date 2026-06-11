@@ -3,6 +3,14 @@ import { @Vigilant, @SwitchProperty, @SelectorProperty } from "Vigilance";
 @Vigilant("SecretRoutes", "Secret Routes")
 class Config {
   @SwitchProperty({
+    name: "Secret Waypoints",
+    description: "Draws a box on every secret in the room you are in",
+    category: "Waypoints",
+    subcategory: "Secret Waypoints"
+  })
+  secretWaypoints = true;
+
+  @SwitchProperty({
     name: "Reminder To Sneak Click Chests",
     description: "Reminds you if you open a chest in dungeons without sneaking",
     category: "Dungeons",
