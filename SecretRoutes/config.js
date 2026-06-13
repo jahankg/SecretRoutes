@@ -11,6 +11,34 @@ class Config {
   secretWaypoints = true;
 
   @SwitchProperty({
+    name: "Chests",
+    category: "Waypoints",
+    subcategory: "Secret Types"
+  })
+  showChests = true;
+
+  @SwitchProperty({
+    name: "Items",
+    category: "Waypoints",
+    subcategory: "Secret Types"
+  })
+  showItems = true;
+
+  @SwitchProperty({
+    name: "Wither Essence And Redstone Keys",
+    category: "Waypoints",
+    subcategory: "Secret Types"
+  })
+  showEssence = true;
+
+  @SwitchProperty({
+    name: "Bats",
+    category: "Waypoints",
+    subcategory: "Secret Types"
+  })
+  showBats = true;
+
+  @SwitchProperty({
     name: "Reminder To Sneak Click Chests",
     description: "Reminds you if you open a chest in dungeons without sneaking",
     category: "Dungeons",
