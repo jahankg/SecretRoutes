@@ -50,3 +50,9 @@ export function drawBox(x, y, z, w, h, color) {
     [x + w, y + h, z + w]
   ], color, 3);
 }
+
+/**
+ * @param {java.awt.Color} color
+ * @returns {[Number, Number, Number]}
+ */
+export const toRGB = (color) => [color.getRed() / 255, color.getGreen() / 255, color.getBlue() / 255];

@@ -1,14 +1,14 @@
 import config from "../config";
 import { getCurrentRoom, getSecrets, isRoomDone } from "../Utils/bettermap";
-import { drawBox } from "../Utils/render";
+import { drawBox, toRGB } from "../Utils/render";
 
-// How each secret type is drawn: box size, offset from the block corner and color
+// How each secret type is drawn: box size, offset from the block corner and label
 const STYLES = {
-  chest: { size: 0.875, offset: 0.0625, yOffset: 0, color: [0, 1, 0] },
-  item: { size: 0.5, offset: 0.25, yOffset: 0, color: [0, 0, 1] },
-  wither: { size: 0.5, offset: 0.25, yOffset: 0, color: [1, 0, 1] },
-  redstone_key: { size: 0.5, offset: 0.25, yOffset: 0, color: [1, 0, 0] },
-  bat: { size: 0.5, offset: 0.25, yOffset: 0.25, color: [0, 1, 1] }
+  chest: { size: 0.875, offset: 0.0625, yOffset: 0, label: "Chest" },
+  item: { size: 0.5, offset: 0.25, yOffset: 0, label: "Item" },
+  wither: { size: 0.5, offset: 0.25, yOffset: 0, label: "Wither Essence" },
+  redstone_key: { size: 0.5, offset: 0.25, yOffset: 0, label: "Redstone Key" },
+  bat: { size: 0.5, offset: 0.25, yOffset: 0.25, label: "Bat" }
 };
 
 function isTypeShown(type) {
@@ -19,6 +19,16 @@ function isTypeShown(type) {
     case "redstone_key": return config.showEssence;
     case "bat": return config.showBats;
     default: return false;
+  }
+}
+
+function getColor(type) {
+  switch (type) {
+    case "chest": return config.chestColor;
+    case "item": return config.itemColor;
+    case "wither":
+    case "redstone_key": return config.essenceColor;
+    default: return config.batColor;
   }
 }
 
@@ -36,6 +46,6 @@ register("renderWorld", () => {
 
   getRemainingSecrets().forEach(({ type, x, y, z }) => {
     let style = STYLES[type];
-    drawBox(x + style.offset, y + style.yOffset, z + style.offset, style.size, style.size, style.color);
+    drawBox(x + style.offset, y + style.yOffset, z + style.offset, style.size, style.size, toRGB(getColor(type)));
   });
 });

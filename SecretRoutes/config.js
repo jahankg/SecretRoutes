@@ -1,4 +1,4 @@
-import { @Vigilant, @SwitchProperty, @SelectorProperty } from "Vigilance";
+import { @Vigilant, @SwitchProperty, @SelectorProperty, @ColorProperty, Color } from "Vigilance";
 
 @Vigilant("SecretRoutes", "Secret Routes")
 class Config {
@@ -37,6 +37,34 @@ class Config {
     subcategory: "Secret Types"
   })
   showBats = true;
+
+  @ColorProperty({
+    name: "Chest Color",
+    category: "Waypoints",
+    subcategory: "Colors"
+  })
+  chestColor = Color.GREEN;
+
+  @ColorProperty({
+    name: "Item Color",
+    category: "Waypoints",
+    subcategory: "Colors"
+  })
+  itemColor = Color.BLUE;
+
+  @ColorProperty({
+    name: "Wither Essence Color",
+    category: "Waypoints",
+    subcategory: "Colors"
+  })
+  essenceColor = Color.MAGENTA;
+
+  @ColorProperty({
+    name: "Bat Color",
+    category: "Waypoints",
+    subcategory: "Colors"
+  })
+  batColor = Color.CYAN;
 
   @SwitchProperty({
     name: "Reminder To Sneak Click Chests",
