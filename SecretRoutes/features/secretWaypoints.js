@@ -46,6 +46,6 @@ register("renderWorld", () => {
 
   getRemainingSecrets().forEach(({ type, x, y, z }) => {
     let style = STYLES[type];
-    drawBox(x + style.offset, y + style.yOffset, z + style.offset, style.size, style.size, toRGB(getColor(type)));
+    drawBox(x + style.offset, y + style.yOffset, z + style.offset, style.size, style.size, toRGB(getColor(type)), config.throughWalls);
   });
 });

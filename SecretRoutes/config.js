@@ -11,6 +11,14 @@ class Config {
   secretWaypoints = true;
 
   @SwitchProperty({
+    name: "Through Walls",
+    description: "Waypoints and routes can be seen through walls",
+    category: "Waypoints",
+    subcategory: "Secret Waypoints"
+  })
+  throughWalls = true;
+
+  @SwitchProperty({
     name: "Chests",
     category: "Waypoints",
     subcategory: "Secret Types"
