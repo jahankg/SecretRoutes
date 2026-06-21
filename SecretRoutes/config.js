@@ -19,6 +19,14 @@ class Config {
   throughWalls = true;
 
   @SwitchProperty({
+    name: "Labels",
+    description: "Shows the type of secret above each waypoint",
+    category: "Waypoints",
+    subcategory: "Secret Waypoints"
+  })
+  waypointLabels = false;
+
+  @SwitchProperty({
     name: "Chests",
     category: "Waypoints",
     subcategory: "Secret Types"

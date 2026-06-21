@@ -54,6 +54,13 @@ export function drawBox(x, y, z, w, h, color, phase = true) {
 }
 
 /**
+ * Draws a floating text label in the world. Call from a renderWorld trigger.
+ */
+export function drawLabel(text, x, y, z) {
+  Tessellator.drawString(text, x, y, z);
+}
+
+/**
  * @param {java.awt.Color} color
  * @returns {[Number, Number, Number]}
  */

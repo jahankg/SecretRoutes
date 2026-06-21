@@ -1,6 +1,6 @@
 import config from "../config";
 import { getCurrentRoom, getSecrets, isRoomDone } from "../Utils/bettermap";
-import { drawBox, toRGB } from "../Utils/render";
+import { drawBox, drawLabel, toRGB } from "../Utils/render";
 
 // How each secret type is drawn: box size, offset from the block corner and label
 const STYLES = {
@@ -47,5 +47,6 @@ register("renderWorld", () => {
   getRemainingSecrets().forEach(({ type, x, y, z }) => {
     let style = STYLES[type];
     drawBox(x + style.offset, y + style.yOffset, z + style.offset, style.size, style.size, toRGB(getColor(type)), config.throughWalls);
+    if (config.waypointLabels) drawLabel(style.label, x + 0.5, y + 1.5, z + 0.5);
   });
 });
