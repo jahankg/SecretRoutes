@@ -26,8 +26,8 @@ function getColor(type) {
   switch (type) {
     case "chest": return config.chestColor;
     case "item": return config.itemColor;
-    case "wither":
-    case "redstone_key": return config.essenceColor;
+    case "wither": return config.essenceColor;
+    case "redstone_key": return config.redstoneKeyColor;
     default: return config.batColor;
   }
 }

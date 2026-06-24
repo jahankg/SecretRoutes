@@ -76,6 +76,13 @@ class Config {
   essenceColor = Color.MAGENTA;
 
   @ColorProperty({
+    name: "Redstone Key Color",
+    category: "Waypoints",
+    subcategory: "Colors"
+  })
+  redstoneKeyColor = Color.RED;
+
+  @ColorProperty({
     name: "Bat Color",
     category: "Waypoints",
     subcategory: "Colors"
