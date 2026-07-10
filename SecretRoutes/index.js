@@ -5,3 +5,4 @@ import "./features/commands";
 import "./features/secretWaypoints";
 import "./features/sneakClickReminder";
 import "./features/sackCommands";
+import "./features/devTools";

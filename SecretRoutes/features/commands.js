@@ -5,6 +5,7 @@ import { PREFIX } from "../Utils/prefix";
 const HELP = [
   "&e/secretroutes &7- open the settings",
   "&e/secretroutes room &7- info about the room you are in",
+  "&e/placepoint &7- room coordinates of the block you look at",
   "&e/spiritleap&7, &e/enderpearl&7, &e/superboom [amount] &7- take items from your sacks"
 ];
 
