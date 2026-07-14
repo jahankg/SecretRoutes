@@ -89,6 +89,22 @@ class Config {
   })
   batColor = Color.CYAN;
 
+  @SelectorProperty({
+    name: "Route Line",
+    description: "Draws a line from you to the closest secret",
+    category: "Routes",
+    subcategory: "Secret Route",
+    options: ["Off", "Next Secret"]
+  })
+  routeLine = 1;
+
+  @ColorProperty({
+    name: "Route Color",
+    category: "Routes",
+    subcategory: "Secret Route"
+  })
+  routeColor = Color.WHITE;
+
   @SwitchProperty({
     name: "Reminder To Sneak Click Chests",
     description: "Reminds you if you open a chest in dungeons without sneaking",

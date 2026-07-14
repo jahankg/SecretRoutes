@@ -35,7 +35,7 @@ function getColor(type) {
 /**
  * Secrets in the current room that still need to be collected and are turned on in the config
  */
-function getRemainingSecrets() {
+export function getRemainingSecrets() {
   let room = getCurrentRoom();
   if (!room || isRoomDone(room)) return [];
   return getSecrets(room).filter((secret) => !secret.collected && isTypeShown(secret.type) && STYLES[secret.type]);

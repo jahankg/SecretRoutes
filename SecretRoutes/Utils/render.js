@@ -25,7 +25,7 @@ function endLines(phase) {
  * @param {[Number, Number, Number]} color red, green and blue from 0-1
  * @param {Boolean} phase draw through walls
  */
-function drawLine(points, [r, g, b], phase = true, width = 2) {
+export function drawLine(points, [r, g, b], phase = true, width = 2) {
   if (points.length < 2) return;
   beginLines(width, phase);
   Tessellator.begin(GL11.GL_LINE_STRIP).colorize(r, g, b, 1);
@@ -65,3 +65,8 @@ export function drawLabel(text, x, y, z) {
  * @returns {[Number, Number, Number]}
  */
 export const toRGB = (color) => [color.getRed() / 255, color.getGreen() / 255, color.getBlue() / 255];
+
+/**
+ * @returns {[Number, Number, Number]} the player's eye position, interpolated for smooth rendering
+ */
+export const getEyePosition = () => [Player.getRenderX(), Player.getRenderY() + Player.getPlayer().func_70047_e(), Player.getRenderZ()];
