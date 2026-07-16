@@ -91,10 +91,10 @@ class Config {
 
   @SelectorProperty({
     name: "Route Line",
-    description: "Draws a line from you to the closest secret",
+    description: "Draws a line from you to the closest secret, or a route through every secret left in the room",
     category: "Routes",
     subcategory: "Secret Route",
-    options: ["Off", "Next Secret"]
+    options: ["Off", "Next Secret", "Full Route"]
   })
   routeLine = 1;
 
