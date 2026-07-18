@@ -4,6 +4,7 @@
 import "./features/commands";
 import "./features/secretWaypoints";
 import "./features/secretRoute";
+import "./features/customRoutes";
 import "./features/sneakClickReminder";
 import "./features/sackCommands";
 import "./features/devTools";

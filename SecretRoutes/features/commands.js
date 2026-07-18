@@ -1,10 +1,12 @@
 import config from "../config";
 import { getCurrentRoom } from "../Utils/bettermap";
 import { PREFIX } from "../Utils/prefix";
+import { addPoint, clearRoute, undoPoint } from "./customRoutes";
 
 const HELP = [
   "&e/secretroutes &7- open the settings",
   "&e/secretroutes room &7- info about the room you are in",
+  "&e/secretroutes route add&7|&eundo&7|&eclear &7- record a route for the room",
   "&e/placepoint &7- room coordinates of the block you look at",
   "&e/spiritleap&7, &e/enderpearl&7, &e/superboom [amount] &7- take items from your sacks"
 ];
@@ -19,7 +21,7 @@ function roomInfo() {
 }
 
 register("command", (...args) => {
-  let [sub] = args.map((arg) => (arg || "").toLowerCase());
+  let [sub, action] = args.map((arg) => (arg || "").toLowerCase());
 
   switch (sub) {
     case "":
@@ -29,6 +31,12 @@ register("command", (...args) => {
       break;
     case "room":
       roomInfo();
+      break;
+    case "route":
+      if (action === "add") addPoint();
+      else if (action === "undo") undoPoint();
+      else if (action === "clear") clearRoute();
+      else ChatLib.chat(PREFIX + "&cUsage: /secretroutes route <add|undo|clear>");
       break;
     default:
       ChatLib.chat(PREFIX + "&aCommands:");

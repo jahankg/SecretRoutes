@@ -106,6 +106,21 @@ class Config {
   routeColor = Color.WHITE;
 
   @SwitchProperty({
+    name: "Custom Routes",
+    description: "Draws routes you recorded with /secretroutes route, instead of the automatic one",
+    category: "Routes",
+    subcategory: "Custom Routes"
+  })
+  customRoutes = true;
+
+  @ColorProperty({
+    name: "Custom Route Color",
+    category: "Routes",
+    subcategory: "Custom Routes"
+  })
+  customRouteColor = Color.ORANGE;
+
+  @SwitchProperty({
     name: "Reminder To Sneak Click Chests",
     description: "Reminds you if you open a chest in dungeons without sneaking",
     category: "Dungeons",

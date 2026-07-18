@@ -1,6 +1,8 @@
 import config from "../config";
+import { getCurrentRoom } from "../Utils/bettermap";
 import { drawLine, getEyePosition, toRGB } from "../Utils/render";
 import { getRemainingSecrets } from "./secretWaypoints";
+import { getCustomRoute } from "./customRoutes";
 
 const distanceSq = ([x1, y1, z1], [x2, y2, z2]) => (x1 - x2) ** 2 + (y1 - y2) ** 2 + (z1 - z2) ** 2;
 
@@ -25,6 +27,7 @@ export function nearestNeighbourRoute(start, points) {
 
 register("renderWorld", () => {
   if (config.routeLine === 0) return;
+  if (config.customRoutes && getCustomRoute(getCurrentRoom())) return; // The custom route is drawn instead
 
   let points = getRemainingSecrets().map(({ x, y, z }) => [x + 0.5, y + 0.5, z + 0.5]);
   if (!points.length) return;
