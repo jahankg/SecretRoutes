@@ -71,6 +71,11 @@ export function clearRoute() {
   ChatLib.chat(PREFIX + `&aCleared the route of &e${room.name}&a.`);
 }
 
+const addPointKey = new KeyBind("Add Route Point", Keyboard.KEY_NONE, "Secret Routes");
+register("tick", () => {
+  if (addPointKey.isPressed()) addPoint();
+});
+
 register("renderWorld", () => {
   if (!config.customRoutes) return;
   let route = getCustomRoute(getCurrentRoom());
