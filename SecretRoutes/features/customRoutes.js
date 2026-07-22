@@ -1,6 +1,6 @@
 import config from "../config";
 import { getCurrentRoom } from "../Utils/bettermap";
-import { drawLine, toRGB } from "../Utils/render";
+import { drawBox, drawLine, toRGB } from "../Utils/render";
 import { PREFIX } from "../Utils/prefix";
 
 const FILE = "routes.json";
@@ -81,5 +81,7 @@ register("renderWorld", () => {
   let route = getCustomRoute(getCurrentRoom());
   if (!route) return;
 
-  drawLine(route.map(([x, y, z]) => [x + 0.5, y + 1.1, z + 0.5]), toRGB(config.customRouteColor), config.throughWalls);
+  let color = toRGB(config.customRouteColor);
+  drawLine(route.map(([x, y, z]) => [x + 0.5, y + 1.1, z + 0.5]), color, config.throughWalls);
+  route.forEach(([x, y, z]) => drawBox(x + 0.3, y + 1, z + 0.3, 0.4, 0.2, color, config.throughWalls));
 });
