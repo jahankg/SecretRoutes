@@ -121,6 +121,14 @@ class Config {
   customRouteColor = Color.ORANGE;
 
   @SwitchProperty({
+    name: "Room HUD",
+    description: "Shows the room you are in and how many of its secrets you have found",
+    category: "HUD",
+    subcategory: "Room HUD"
+  })
+  roomHud = true;
+
+  @SwitchProperty({
     name: "Reminder To Sneak Click Chests",
     description: "Reminds you if you open a chest in dungeons without sneaking",
     category: "Dungeons",
