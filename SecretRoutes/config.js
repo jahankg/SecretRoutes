@@ -1,4 +1,4 @@
-import { @Vigilant, @SwitchProperty, @SelectorProperty, @ColorProperty, Color } from "Vigilance";
+import { @Vigilant, @SwitchProperty, @SelectorProperty, @ColorProperty, @SliderProperty, Color } from "Vigilance";
 
 @Vigilant("SecretRoutes", "Secret Routes")
 class Config {
@@ -127,6 +127,34 @@ class Config {
     subcategory: "Room HUD"
   })
   roomHud = true;
+
+  @SliderProperty({
+    name: "HUD X",
+    category: "HUD",
+    subcategory: "Room HUD",
+    min: 0,
+    max: 1000
+  })
+  hudX = 10;
+
+  @SliderProperty({
+    name: "HUD Y",
+    category: "HUD",
+    subcategory: "Room HUD",
+    min: 0,
+    max: 600
+  })
+  hudY = 10;
+
+  @SliderProperty({
+    name: "HUD Scale",
+    description: "In percent",
+    category: "HUD",
+    subcategory: "Room HUD",
+    min: 50,
+    max: 300
+  })
+  hudScale = 100;
 
   @SwitchProperty({
     name: "Reminder To Sneak Click Chests",

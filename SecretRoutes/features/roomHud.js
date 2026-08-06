@@ -12,7 +12,8 @@ register("renderOverlay", () => {
   ];
 
   Renderer.retainTransforms(true);
-  Renderer.translate(10, 10);
+  Renderer.translate(config.hudX, config.hudY);
+  Renderer.scale(config.hudScale / 100);
   lines.forEach((line, i) => Renderer.drawStringWithShadow(line, 0, i * 10));
   Renderer.retainTransforms(false);
 });
