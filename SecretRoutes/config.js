@@ -173,6 +173,14 @@ class Config {
   })
   sneakClickNotification = 0;
 
+  @SwitchProperty({
+    name: "Room Done Alert",
+    description: "Tells you and plays a sound once you have found every secret in a room",
+    category: "Dungeons",
+    subcategory: "Room Done"
+  })
+  roomDoneAlert = true;
+
   constructor() {
     this.initialize(this);
 
