@@ -8,7 +8,7 @@ register("renderOverlay", () => {
 
   let lines = [
     `&e${room.name}`,
-    `&7Secrets: &a${room.currentSecrets}&7/&a${room.maxSecrets}`
+    `&7Secrets: ${room.currentSecrets >= room.maxSecrets ? "&a" : "&c"}${room.currentSecrets}&7/&a${room.maxSecrets}`
   ];
 
   Renderer.retainTransforms(true);
