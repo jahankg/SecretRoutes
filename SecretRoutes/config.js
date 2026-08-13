@@ -1,6 +1,10 @@
 import { @Vigilant, @SwitchProperty, @SelectorProperty, @ColorProperty, @SliderProperty, Color } from "Vigilance";
 
-@Vigilant("SecretRoutes", "Secret Routes")
+const CATEGORIES = ["Waypoints", "Routes", "HUD", "Dungeons"];
+
+@Vigilant("SecretRoutes", "Secret Routes", {
+  getCategoryComparator: () => (a, b) => CATEGORIES.indexOf(a.name) - CATEGORIES.indexOf(b.name)
+})
 class Config {
   @SwitchProperty({
     name: "Secret Waypoints",
