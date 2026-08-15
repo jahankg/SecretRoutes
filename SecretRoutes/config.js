@@ -189,6 +189,10 @@ class Config {
     this.initialize(this);
 
     this.addDependency("Sneak Click Chests Notification", "Reminder To Sneak Click Chests");
+    ["Through Walls", "Labels", "Chests", "Items", "Wither Essence And Redstone Keys", "Bats"]
+      .forEach((name) => this.addDependency(name, "Secret Waypoints"));
+    this.addDependency("Custom Route Color", "Custom Routes");
+    ["HUD X", "HUD Y", "HUD Scale"].forEach((name) => this.addDependency(name, "Room HUD"));
   }
 }
 
