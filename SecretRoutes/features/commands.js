@@ -1,5 +1,5 @@
 import config from "../config";
-import { getCurrentRoom } from "../Utils/bettermap";
+import { getCurrentRoom, getSecrets } from "../Utils/bettermap";
 import { PREFIX } from "../Utils/prefix";
 import { addPoint, clearRoute, undoPoint } from "./customRoutes";
 
@@ -15,8 +15,10 @@ function roomInfo() {
   let room = getCurrentRoom();
   if (!room?.name) return ChatLib.chat(PREFIX + "&cYou are not in an identified dungeon room.");
 
+  let secrets = getSecrets(room);
   ChatLib.chat(PREFIX + `&e${room.name} &7(${room.data?.type ?? "?"}, ${room.data?.shape ?? "?"})`);
   ChatLib.chat(`&7Secrets: &a${room.currentSecrets}&7/&a${room.maxSecrets} &7| Crypts: &a${room.data?.crypts ?? "?"}`);
+  ChatLib.chat(`&7Waypoints: &a${secrets.filter((s) => !s.collected).length}&7 left of &a${secrets.length}`);
   if (room.rotation === undefined || room.rotation === null) ChatLib.chat("&7Rotation not found yet, walk around the room.");
 }
 
