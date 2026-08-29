@@ -1,8 +1,9 @@
 {
   "name": "SecretRoutes",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "creator": "Sleepy",
-  "description": "Tools that help you learn dungeons.",
+  "description": "Secret waypoints, routes and small helpers for learning Hypixel SkyBlock dungeons. Builds on BetterMap.",
   "entry": "index.js",
+  "tags": ["dungeons", "skyblock", "secrets", "waypoints", "bettermap"],
   "requires": ["BetterMap", "Vigilance"]
 }
