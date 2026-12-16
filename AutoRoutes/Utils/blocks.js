@@ -9,6 +9,8 @@ export function setBlock(x, y, z, id, meta = 0) {
   World.getWorld().func_175656_a(new MCBlockPos(x, y, z), state); // setBlockState
 }
 
+export const setBlockToAir = (x, y, z) => setBlock(x, y, z, 0);
+
 /**
  * @returns {[Number, Number]} block id and metadata
  */

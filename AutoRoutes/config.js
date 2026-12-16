@@ -1,6 +1,6 @@
 import { @Vigilant, @SwitchProperty, @ColorProperty, Color } from "Vigilance";
 
-const CATEGORIES = ["Auto Routes", "Edit Mode"];
+const CATEGORIES = ["Auto Routes", "Edit Mode", "Cheats"];
 
 @Vigilant("AutoRoutes", "AutoRoutes", {
   getCategoryComparator: () => (a, b) => CATEGORIES.indexOf(a.name) - CATEGORIES.indexOf(b.name)
@@ -36,6 +36,22 @@ class Config {
     subcategory: "Edit Mode"
   })
   showEdits = true;
+
+  @SwitchProperty({
+    name: "Ghost Blocks",
+    description: "Removes the block you look at while the Ghost Block key is held, set the key in Controls",
+    category: "Cheats",
+    subcategory: "Dungeons"
+  })
+  ghostBlocks = false;
+
+  @SwitchProperty({
+    name: "Auto Sneak Click Chests",
+    description: "Sneaks automatically while you look at a chest in dungeons",
+    category: "Cheats",
+    subcategory: "Dungeons"
+  })
+  autoSneakClickChests = false;
 
   constructor() {
     this.initialize(this);

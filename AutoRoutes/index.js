@@ -4,3 +4,5 @@
 import "./Utils/server";
 import "./features/autoRoutes";
 import "./features/editMode";
+import "./features/ghostBlocks";
+import "./features/autoSneakClickChests";
