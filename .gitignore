@@ -1,6 +1,7 @@
 # Saved locally by ChatTriggers / the module
 config.toml
 routes.json
+edits.json
 
 # Editors and OS files
 .vscode/

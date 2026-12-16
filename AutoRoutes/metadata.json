@@ -1,0 +1,9 @@
+{
+  "name": "AutoRoutes",
+  "version": "0.1.0",
+  "creator": "Sleepy",
+  "description": "Route rings, block edit mode and dungeon cheats for dungeon simulator servers. Turns itself off on Hypixel.",
+  "entry": "index.js",
+  "tags": ["dungeons", "simulator", "routes"],
+  "requires": ["SecretRoutes", "BetterMap", "Vigilance"]
+}
